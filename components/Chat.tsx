@@ -6,9 +6,10 @@ import ChatInterface from './ChatInterface';
 
 interface ChatProps {
   onExit: () => void;
+  requireAuth?: boolean;
 }
 
-export default function Chat({ onExit }: ChatProps) {
+export default function Chat({ onExit, requireAuth = true }: ChatProps) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<{
@@ -18,6 +19,12 @@ export default function Chat({ onExit }: ChatProps) {
 
   const checkAuth = async () => {
     try {
+      // If requireAuth is true, always show password page
+      if (requireAuth) {
+        setIsLoading(false);
+        return;
+      }
+
       const response = await fetch('/api/auth/check');
       const data = await response.json();
 
@@ -56,12 +63,19 @@ export default function Chat({ onExit }: ChatProps) {
 
   const handleLogout = async () => {
     try {
+      // Clear server-side session
       await fetch('/api/auth/logout', { method: 'POST' });
+      // Clear client-side state
       setIsAuthenticated(false);
       setUser(null);
+      // Return to game
       onExit();
     } catch (error) {
       console.error('Logout error:', error);
+      // Even if API fails, clear client state and exit
+      setIsAuthenticated(false);
+      setUser(null);
+      onExit();
     }
   };
 

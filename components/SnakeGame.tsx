@@ -89,10 +89,10 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
       const viewportHeight = window.innerHeight;
       const isMobile = viewportWidth < 768;
 
-      // Calculate reserved height dynamically
-      // Mobile: header (56px + safe area), score (~100px), controls (~90px), d-pad (~200px), spacing (~80px)
+      // Calculate reserved height dynamically (d-pad removed)
+      // Mobile: header (56px + safe area), score (~100px), controls (~90px), spacing (~100px)
       // Desktop: header (56px), score (~100px), controls (~100px), spacing (~80px)
-      const reservedHeight = isMobile ? 526 : 336;
+      const reservedHeight = isMobile ? 346 : 336;
       const availableHeight = viewportHeight - reservedHeight;
 
       // Calculate available width with proper margins
@@ -633,57 +633,14 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
           </Button>
         </div>
 
-        {/* Mobile Directional Controls */}
-        <div className="mt-4 sm:mt-6 md:hidden mb-4">
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-44 sm:w-52 mx-auto">
-            <div></div>
-            <button
-              onClick={() => changeDirection('UP')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
-              disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
-            >
-              <ChevronUp className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
-            </button>
-            <div></div>
-
-            <button
-              onClick={() => changeDirection('LEFT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
-              disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
-            >
-              <ChevronLeft className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
-            </button>
-            <div className="flex items-center justify-center">
-              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-900/50"></div>
-            </div>
-            <button
-              onClick={() => changeDirection('RIGHT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
-              disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
-            >
-              <ChevronRight className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
-            </button>
-
-            <div></div>
-            <button
-              onClick={() => changeDirection('DOWN')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
-              disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
-            >
-              <ChevronDown className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
-            </button>
-            <div></div>
-          </div>
-        </div>
-
         {/* Instructions */}
-        <div className="mt-2 sm:mt-4 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-6 sm:pb-8 safe-area-bottom">
+        <div className="mt-4 sm:mt-6 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-6 sm:pb-8 safe-area-bottom">
           <p className="hidden md:block px-4">
             Use <span className="text-emerald-400 font-semibold">Arrow Keys</span> or{' '}
             <span className="text-emerald-400 font-semibold">WASD</span> to move •{' '}
             <span className="text-emerald-400 font-semibold">Space</span> to pause
           </p>
-          <p className="md:hidden px-4">Use directional buttons or swipe to move</p>
+          <p className="md:hidden px-4">Swipe on the board to move the snake</p>
         </div>
       </div>
     </div>

@@ -17,19 +17,19 @@ interface NavigationProps {
 
 export default function Navigation({ currentView, onViewChange }: NavigationProps) {
   return (
-    <nav className="bg-zinc-900/95 backdrop-blur-sm border-b border-zinc-800 px-4 py-3 flex justify-center items-center shadow-lg relative">
-      <h1 className="text-base sm:text-lg md:text-xl font-outfit font-semibold tracking-wide flex items-center gap-2">
+    <nav className="bg-zinc-900/95 backdrop-blur-sm border-b border-zinc-800 px-3 sm:px-4 py-3 safe-area-top flex justify-center items-center shadow-lg relative">
+      <h1 className="text-xs [@media(min-width:360px)]:text-sm sm:text-lg md:text-xl font-outfit font-semibold tracking-wide flex items-center gap-1.5 sm:gap-2 max-w-[calc(100%-56px)]">
         <span className="text-rose-400">❤️</span>
-        <span className="text-emerald-400">pooshi</span>
+        <span className="text-emerald-400 truncate">pooshi</span>
         <span className="text-rose-400">❤️</span>
-        <span className="text-emerald-400">sanju</span>
+        <span className="text-emerald-400 truncate">sanju</span>
         <span className="text-rose-400">❤️</span>
-        <span className="text-emerald-400">lishi</span>
+        <span className="text-emerald-400 truncate">lishi</span>
       </h1>
 
       <DropdownMenu>
-        <DropdownMenuTrigger className="absolute right-4 p-2 hover:bg-zinc-800/50 rounded-lg transition-all text-zinc-300 hover:text-emerald-400">
-          <Menu className="w-6 h-6" />
+        <DropdownMenuTrigger className="absolute right-3 sm:right-4 p-2 hover:bg-zinc-800/50 rounded-lg transition-all text-zinc-300 hover:text-emerald-400">
+          <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56 bg-zinc-900/95 backdrop-blur-sm border-zinc-800 shadow-xl">
           {/* All items have uniform styling */}

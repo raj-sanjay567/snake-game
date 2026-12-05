@@ -87,13 +87,16 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
 
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
+      const isMobile = viewportWidth < 768;
 
-      // Reserve space for header (~60px), score panel (~100px), controls (~100px), spacing (~80px)
-      const reservedHeight = 340;
+      // Reserve space for UI elements
+      // Mobile: header (~60px), score (~110px), controls (~110px), mobile d-pad (~180px), spacing (~60px) = ~520px
+      // Desktop: header (~60px), score (~100px), controls (~100px), spacing (~80px) = ~340px
+      const reservedHeight = isMobile ? 520 : 340;
       const availableHeight = viewportHeight - reservedHeight;
 
       // Account for padding and max content width
-      const availableWidth = Math.min(viewportWidth - 32, 1024); // 32px padding, max 1024px
+      const availableWidth = Math.min(viewportWidth - 24, 1024); // 24px padding, max 1024px
 
       // Use the smaller dimension to maintain square aspect ratio
       const maxSize = Math.min(availableWidth, availableHeight);
@@ -517,18 +520,18 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
 
   return (
     <div ref={containerRef} className="flex flex-col h-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 overflow-hidden">
-      <div className="flex-1 flex flex-col items-center justify-center p-4 overflow-y-auto">
+      <div className="flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-3 sm:py-4 overflow-y-auto">
         {/* Score Display */}
-        <div className="mb-4 w-full" style={{ maxWidth: `${Math.max(boardSize, 320)}px` }}>
-          <div className="bg-zinc-900/60 backdrop-blur-sm rounded-2xl p-4 border border-zinc-800 shadow-xl">
-            <div className="grid grid-cols-3 gap-4 text-center">
+        <div className="mb-3 sm:mb-4 w-full" style={{ maxWidth: `${Math.max(boardSize, 320)}px` }}>
+          <div className="bg-zinc-900/60 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-zinc-800 shadow-xl">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
               <div>
-                <div className="text-xs text-zinc-500 font-medium uppercase tracking-wider mb-1">Score</div>
-                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">{score}</div>
+                <div className="text-[10px] sm:text-xs text-zinc-500 font-medium uppercase tracking-wider mb-0.5 sm:mb-1">Score</div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">{score}</div>
               </div>
               <div>
-                <div className="text-xs text-zinc-500 font-medium uppercase tracking-wider mb-1">Status</div>
-                <div className="text-sm md:text-base font-semibold text-zinc-300">
+                <div className="text-[10px] sm:text-xs text-zinc-500 font-medium uppercase tracking-wider mb-0.5 sm:mb-1">Status</div>
+                <div className="text-xs sm:text-sm md:text-base font-semibold text-zinc-300">
                   {gameState === 'READY' && '⚡ Ready'}
                   {gameState === 'PLAYING' && '🎮 Playing'}
                   {gameState === 'PAUSED' && '⏸ Paused'}
@@ -536,8 +539,8 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
                 </div>
               </div>
               <div>
-                <div className="text-xs text-zinc-500 font-medium uppercase tracking-wider mb-1">High Score</div>
-                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">{highScore}</div>
+                <div className="text-[10px] sm:text-xs text-zinc-500 font-medium uppercase tracking-wider mb-0.5 sm:mb-1">High Score</div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">{highScore}</div>
               </div>
             </div>
           </div>
@@ -549,18 +552,18 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
             ref={canvasRef}
             width={boardSize}
             height={boardSize}
-            className="w-full h-full border-4 border-emerald-600/80 rounded-3xl shadow-2xl shadow-emerald-900/40 bg-zinc-950"
+            className="w-full h-full border-2 sm:border-4 border-emerald-600/80 rounded-2xl sm:rounded-3xl shadow-2xl shadow-emerald-900/40 bg-zinc-950"
             style={{ touchAction: 'none', imageRendering: 'crisp-edges' }}
           />
 
           {/* Game Over Overlay */}
           {gameState === 'GAME_OVER' && (
-            <div className="absolute inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center rounded-3xl">
-              <div className="text-center px-6">
-                <h2 className="text-5xl md:text-6xl font-bold text-red-500 mb-4 drop-shadow-lg">Game Over!</h2>
-                <p className="text-2xl md:text-3xl text-zinc-200 mb-2">Final Score: <span className="font-bold text-emerald-400">{score}</span></p>
+            <div className="absolute inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center rounded-2xl sm:rounded-3xl">
+              <div className="text-center px-4 sm:px-6">
+                <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-red-500 mb-2 sm:mb-4 drop-shadow-lg">Game Over!</h2>
+                <p className="text-xl sm:text-2xl md:text-3xl text-zinc-200 mb-1 sm:mb-2">Final Score: <span className="font-bold text-emerald-400">{score}</span></p>
                 {score === highScore && score > 0 && (
-                  <p className="text-xl md:text-2xl text-yellow-400 mb-6 animate-pulse">🏆 New High Score!</p>
+                  <p className="text-lg sm:text-xl md:text-2xl text-yellow-400 mb-4 sm:mb-6 animate-pulse">🏆 New High Score!</p>
                 )}
               </div>
             </div>
@@ -568,101 +571,101 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
 
           {/* Paused Overlay */}
           {gameState === 'PAUSED' && (
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center rounded-3xl">
-              <div className="text-center">
-                <h2 className="text-4xl md:text-5xl font-bold text-zinc-200 mb-2">⏸ Paused</h2>
-                <p className="text-zinc-400">Press Resume to continue</p>
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center rounded-2xl sm:rounded-3xl">
+              <div className="text-center px-4">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-200 mb-1 sm:mb-2">⏸ Paused</h2>
+                <p className="text-sm sm:text-base text-zinc-400">Press Resume to continue</p>
               </div>
             </div>
           )}
         </div>
 
         {/* Game Controls */}
-        <div className="mt-4 flex gap-3 flex-wrap justify-center">
+        <div className="mt-3 sm:mt-4 flex gap-2 sm:gap-3 flex-wrap justify-center">
           {gameState === 'READY' && (
             <Button
               onClick={startGame}
-              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-6 text-lg rounded-2xl shadow-xl shadow-emerald-900/40 font-semibold transition-all"
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-xl shadow-emerald-900/40 font-semibold transition-all"
             >
-              <Play className="mr-2 w-6 h-6" /> Start Game
+              <Play className="mr-1.5 sm:mr-2 w-5 h-5 sm:w-6 sm:h-6" /> Start Game
             </Button>
           )}
           {gameState === 'PLAYING' && (
             <Button
               onClick={pauseGame}
-              className="bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white px-8 py-6 rounded-2xl shadow-xl font-semibold transition-all"
+              className="bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-xl font-semibold transition-all"
             >
-              <Pause className="mr-2 w-6 h-6" /> Pause
+              <Pause className="mr-1.5 sm:mr-2 w-5 h-5 sm:w-6 sm:h-6" /> Pause
             </Button>
           )}
           {gameState === 'PAUSED' && (
             <Button
               onClick={resumeGame}
-              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-6 rounded-2xl shadow-xl shadow-emerald-900/40 font-semibold transition-all"
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-xl shadow-emerald-900/40 font-semibold transition-all"
             >
-              <Play className="mr-2 w-6 h-6" /> Resume
+              <Play className="mr-1.5 sm:mr-2 w-5 h-5 sm:w-6 sm:h-6" /> Resume
             </Button>
           )}
           <Button
             onClick={restartGame}
             variant="outline"
-            className="border-2 border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-300 px-8 py-6 rounded-2xl shadow-xl font-semibold transition-all"
+            className="border-2 border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-300 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-xl sm:rounded-2xl shadow-xl font-semibold transition-all"
           >
-            <RotateCcw className="mr-2 w-6 h-6" /> Restart
+            <RotateCcw className="mr-1.5 sm:mr-2 w-5 h-5 sm:w-6 sm:h-6" /> Restart
           </Button>
         </div>
 
         {/* Mobile Directional Controls */}
-        <div className="mt-6 md:hidden">
-          <div className="grid grid-cols-3 gap-3 w-56 mx-auto">
+        <div className="mt-4 sm:mt-6 md:hidden">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-48 sm:w-56 mx-auto">
             <div></div>
             <button
               onClick={() => changeDirection('UP')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-2xl p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronUp className="w-10 h-10 text-zinc-300" />
+              <ChevronUp className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
             </button>
             <div></div>
 
             <button
               onClick={() => changeDirection('LEFT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-2xl p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronLeft className="w-10 h-10 text-zinc-300" />
+              <ChevronLeft className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
             </button>
             <div className="flex items-center justify-center">
-              <div className="w-4 h-4 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-900/50"></div>
+              <div className="w-3 h-3 sm:w-4 sm:h-4 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-900/50"></div>
             </div>
             <button
               onClick={() => changeDirection('RIGHT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-2xl p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronRight className="w-10 h-10 text-zinc-300" />
+              <ChevronRight className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
             </button>
 
             <div></div>
             <button
               onClick={() => changeDirection('DOWN')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-2xl p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronDown className="w-10 h-10 text-zinc-300" />
+              <ChevronDown className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
             </button>
             <div></div>
           </div>
         </div>
 
         {/* Instructions */}
-        <div className="mt-6 text-center text-zinc-500 text-sm max-w-md pb-4">
+        <div className="mt-4 sm:mt-6 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-3 sm:pb-4 safe-area-bottom">
           <p className="hidden md:block">
             Use <span className="text-emerald-400 font-semibold">Arrow Keys</span> or{' '}
             <span className="text-emerald-400 font-semibold">WASD</span> to move •{' '}
             <span className="text-emerald-400 font-semibold">Space</span> to pause
           </p>
-          <p className="md:hidden">Use on-screen controls or swipe to move</p>
+          <p className="md:hidden px-4">Use on-screen controls or swipe to move</p>
         </div>
       </div>
     </div>

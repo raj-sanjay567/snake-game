@@ -349,24 +349,24 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
   return (
     <div className="h-full flex flex-col bg-zinc-950">
       {/* Header */}
-      <div className="bg-zinc-900 border-b border-zinc-800 px-4 py-3 flex items-center gap-3 shadow-lg">
+      <div className="bg-zinc-900 border-b border-zinc-800 px-3 sm:px-4 py-3 safe-area-top flex items-center gap-2 sm:gap-3 shadow-lg">
         <Button
           onClick={onLogout}
           variant="ghost"
           size="sm"
-          className="text-zinc-400 hover:text-white hover:bg-zinc-800"
+          className="text-zinc-400 hover:text-white hover:bg-zinc-800 text-sm"
         >
-          <ArrowLeft className="w-5 h-5 mr-1" />
-          Exit
+          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1" />
+          <span className="hidden xs:inline">Exit</span>
         </Button>
-        <div className="flex-1">
-          <h2 className="font-semibold text-white text-lg">Private Chat</h2>
-          <p className="text-xs text-zinc-400">Logged in as {user.displayName}</p>
+        <div className="flex-1 min-w-0">
+          <h2 className="font-semibold text-white text-base sm:text-lg truncate">Private Chat</h2>
+          <p className="text-xs text-zinc-400 truncate">Logged in as {user.displayName}</p>
         </div>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-zinc-950">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-zinc-950">
         {isLoading ? (
           <div className="flex justify-center items-center h-full">
             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-emerald-500"></div>
@@ -386,7 +386,7 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
 
       {/* Image Preview */}
       {imagePreview && (
-        <div className="border-t border-zinc-800 bg-zinc-900 p-4">
+        <div className="border-t border-zinc-800 bg-zinc-900 p-3 sm:p-4 safe-area-bottom">
           <div className="relative inline-block">
             <img
               src={imagePreview}
@@ -412,40 +412,43 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
 
       {/* Recording Indicator */}
       {isRecording && (
-        <div className="border-t border-zinc-800 bg-zinc-900 p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex-1 flex items-center gap-2">
-              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-              <span className="text-white font-mono">{formatRecordingTime(recordingTime)}</span>
-              <span className="text-zinc-400 text-sm">Recording...</span>
+        <div className="border-t border-zinc-800 bg-zinc-900 p-3 sm:p-4 safe-area-bottom">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap sm:flex-nowrap">
+            <div className="flex-1 flex items-center gap-2 min-w-0">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse flex-shrink-0"></div>
+              <span className="text-white font-mono text-sm">{formatRecordingTime(recordingTime)}</span>
+              <span className="text-zinc-400 text-xs sm:text-sm truncate">Recording...</span>
             </div>
-            <Button
-              onClick={cancelRecording}
-              variant="outline"
-              size="sm"
-              className="border-zinc-700 hover:bg-zinc-800 text-zinc-300"
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={stopRecording}
-              className="bg-red-600 hover:bg-red-700"
-            >
-              <StopCircle className="w-5 h-5 mr-1" />
-              Stop
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={cancelRecording}
+                variant="outline"
+                size="sm"
+                className="border-zinc-700 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-sm"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={stopRecording}
+                size="sm"
+                className="bg-red-600 hover:bg-red-700 text-xs sm:text-sm"
+              >
+                <StopCircle className="w-4 h-4 sm:w-5 sm:h-5 mr-1" />
+                Stop
+              </Button>
+            </div>
           </div>
         </div>
       )}
 
       {/* Input Area */}
       {!imagePreview && !isRecording && (
-        <div className="border-t border-zinc-800 bg-zinc-900 p-4">
-          <div className="flex gap-2 mb-2">
+        <div className="border-t border-zinc-800 bg-zinc-900 p-3 sm:p-4 safe-area-bottom">
+          <div className="flex gap-2 mb-2 overflow-x-auto">
             <select
               value={retentionMs}
               onChange={(e) => setRetentionMs(parseInt(e.target.value, 10))}
-              className="bg-zinc-950 border border-zinc-700 text-white text-sm rounded-lg px-3 py-1 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+              className="bg-zinc-950 border border-zinc-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-1 focus:ring-2 focus:ring-emerald-600 focus:outline-none flex-shrink-0"
             >
               {RETENTION_PERIODS.map((period) => (
                 <option key={period.value} value={period.value}>
@@ -455,7 +458,7 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
             </select>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-1.5 sm:gap-2">
             <input
               ref={fileInputRef}
               type="file"
@@ -467,18 +470,18 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
               onClick={() => fileInputRef.current?.click()}
               variant="outline"
               size="icon"
-              className="border-zinc-700 hover:bg-zinc-800 text-emerald-500"
+              className="border-zinc-700 hover:bg-zinc-800 text-emerald-500 h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0"
             >
-              <ImageIcon className="w-5 h-5" />
+              <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
 
             <Button
               onClick={startRecording}
               variant="outline"
               size="icon"
-              className="border-zinc-700 hover:bg-zinc-800 text-emerald-500"
+              className="border-zinc-700 hover:bg-zinc-800 text-emerald-500 h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0"
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
 
             <Input
@@ -486,21 +489,21 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Type a message..."
-              className="bg-zinc-950 border-zinc-700 text-white flex-1 focus:ring-2 focus:ring-emerald-600"
+              className="bg-zinc-950 border-zinc-700 text-white flex-1 focus:ring-2 focus:ring-emerald-600 text-sm sm:text-base h-9 sm:h-10"
               disabled={isSending}
             />
 
             <Button
               onClick={sendMessage}
               disabled={!newMessage.trim() || isSending}
-              className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 p-0"
             >
-              <Send className="w-5 h-5" />
+              <Send className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
           </div>
 
           <div className="flex gap-2 mt-2 text-xs text-zinc-500">
-            <p>Messages expire after the selected time period</p>
+            <p className="truncate">Messages expire after the selected time period</p>
           </div>
         </div>
       )}

@@ -33,9 +33,13 @@ export default function CredentialsIntro({ onLogin, onExit }: CredentialsIntroPr
 
     try {
       await onLogin(password);
+      // Clear password from state after successful login
+      setPassword('');
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Invalid password';
+      const errorMessage = err instanceof Error ? err.message : 'Access denied';
       setError(errorMessage);
+      // Clear password on error
+      setPassword('');
     } finally {
       setIsLoading(false);
     }
@@ -174,17 +178,19 @@ export default function CredentialsIntro({ onLogin, onExit }: CredentialsIntroPr
           {/* Access Section */}
           <div className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 max-w-md mx-auto">
             <div className="text-center mb-4 sm:mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Ready to continue?</h2>
-              <p className="text-sm sm:text-base text-zinc-400">Enter your access credentials to proceed</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Continue Your Experience</h2>
+              <p className="text-sm sm:text-base text-zinc-400">Enter your access credentials to unlock the additional features of this application</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3 sm:space-y-4">
               <div className="relative">
                 <Input
                   type={showPassword ? 'text' : 'password'}
+                  name="access-password"
                   placeholder="Enter password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="off"
                   className="bg-zinc-950 border-zinc-700 text-white placeholder:text-zinc-500 h-10 sm:h-12 pr-10 sm:pr-12 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm sm:text-base"
                   disabled={isLoading}
                   autoFocus
@@ -193,6 +199,7 @@ export default function CredentialsIntro({ onLogin, onExit }: CredentialsIntroPr
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-300 transition-colors"
+                  tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5" />}
                 </button>

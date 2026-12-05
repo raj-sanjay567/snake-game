@@ -616,7 +616,7 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
         </div>
 
         {/* Mobile Directional Controls */}
-        <div className="mt-4 sm:mt-6 md:hidden">
+        <div className="mt-4 sm:mt-6 md:hidden mb-4">
           <div className="grid grid-cols-3 gap-2 sm:gap-3 w-48 sm:w-56 mx-auto">
             <div></div>
             <button
@@ -659,7 +659,7 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
         </div>
 
         {/* Instructions */}
-        <div className="mt-4 sm:mt-6 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-3 sm:pb-4 safe-area-bottom">
+        <div className="mt-2 sm:mt-4 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-6 sm:pb-8 safe-area-bottom">
           <p className="hidden md:block">
             Use <span className="text-emerald-400 font-semibold">Arrow Keys</span> or{' '}
             <span className="text-emerald-400 font-semibold">WASD</span> to move •{' '}

@@ -71,8 +71,13 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
       if (recordingTimerRef.current) {
         clearInterval(recordingTimerRef.current);
       }
+      // Clean up media recorder on unmount
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      }
     };
-  }, []);
+  }, [mediaRecorder]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -369,19 +374,19 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
     <div className="h-full flex flex-col bg-zinc-950">
       {/* Header */}
       <div className="bg-zinc-900 border-b border-zinc-800 px-3 sm:px-4 py-3 safe-area-top flex items-center gap-2 sm:gap-3 shadow-lg">
-        <Button
-          onClick={onLogout}
-          variant="ghost"
-          size="sm"
-          className="text-zinc-400 hover:text-white hover:bg-zinc-800 text-sm"
-        >
-          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1" />
-          <span className="hidden xs:inline">Exit</span>
-        </Button>
         <div className="flex-1 min-w-0">
           <h2 className="font-semibold text-white text-base sm:text-lg truncate">Private Chat</h2>
           <p className="text-xs text-zinc-400 truncate">Logged in as {user.displayName}</p>
         </div>
+        <Button
+          onClick={onExit}
+          variant="ghost"
+          size="sm"
+          className="text-zinc-400 hover:text-emerald-400 hover:bg-zinc-800 text-sm flex-shrink-0"
+        >
+          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1" />
+          Exit
+        </Button>
       </div>
 
       {/* Messages */}

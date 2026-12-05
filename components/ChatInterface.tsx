@@ -346,6 +346,25 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const handleDeleteMessage = async (messageId: string) => {
+    try {
+      const response = await fetch(`/api/messages/${messageId}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        // Remove message from local state
+        setMessages((prev) => prev.filter((msg) => msg._id !== messageId));
+      } else {
+        const error = await response.json();
+        alert(error.error || 'Failed to delete message');
+      }
+    } catch (error) {
+      console.error('Delete message error:', error);
+      alert('Failed to delete message');
+    }
+  };
+
   return (
     <div className="h-full flex flex-col bg-zinc-950">
       {/* Header */}
@@ -378,7 +397,12 @@ export default function ChatInterface({ user, onLogout, onExit }: ChatInterfaceP
           </div>
         ) : (
           messages.map((msg) => (
-            <Message key={msg._id} message={msg} currentUsername={user.username} />
+            <Message
+              key={msg._id}
+              message={msg}
+              currentUsername={user.username}
+              onDelete={handleDeleteMessage}
+            />
           ))
         )}
         <div ref={messagesEndRef} />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Download, Play, Pause, Volume2 } from 'lucide-react';
+import { Download, Play, Pause, Volume2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface MessageProps {
@@ -17,9 +17,10 @@ interface MessageProps {
     deliveredTo: string[];
   };
   currentUsername: string;
+  onDelete?: (messageId: string) => void;
 }
 
-export default function Message({ message, currentUsername }: MessageProps) {
+export default function Message({ message, currentUsername, onDelete }: MessageProps) {
   const isOwnMessage = message.senderId === currentUsername;
   const displayName = message.senderId === 'user_a' ? 'Person A' : 'Person B';
   const timestamp = new Date(message.createdAt).toLocaleTimeString([], {
@@ -30,6 +31,7 @@ export default function Message({ message, currentUsername }: MessageProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -101,6 +103,15 @@ export default function Message({ message, currentUsername }: MessageProps) {
     } catch (error) {
       console.error('Download error:', error);
     }
+  };
+
+  const handleDelete = async () => {
+    if (!onDelete || isDeleting) return;
+
+    if (!confirm('Are you sure you want to delete this message?')) return;
+
+    setIsDeleting(true);
+    onDelete(message._id);
   };
 
   return (
@@ -216,9 +227,21 @@ export default function Message({ message, currentUsername }: MessageProps) {
         <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
           <span>{timestamp}</span>
           {isOwnMessage && (
-            <span>
-              {message.deliveredTo?.length > 1 ? '✓✓' : '✓'}
-            </span>
+            <>
+              <span>
+                {message.deliveredTo?.length > 1 ? '✓✓' : '✓'}
+              </span>
+              {onDelete && (
+                <button
+                  onClick={handleDelete}
+                  disabled={isDeleting}
+                  className="ml-1 text-red-400 hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  title="Delete message"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>

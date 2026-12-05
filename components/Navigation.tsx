@@ -17,13 +17,13 @@ interface NavigationProps {
 
 export default function Navigation({ currentView, onViewChange }: NavigationProps) {
   return (
-    <nav className="bg-zinc-900/95 backdrop-blur-sm border-b border-zinc-800 px-3 sm:px-4 py-3 safe-area-top flex justify-center items-center shadow-lg relative">
-      <h1 className="text-xs [@media(min-width:360px)]:text-sm sm:text-lg md:text-xl font-outfit font-semibold tracking-wide flex items-center gap-1.5 sm:gap-2 max-w-[calc(100%-56px)]">
-        <span className="text-rose-400">❤️</span>
+    <nav className="bg-zinc-900/95 backdrop-blur-sm border-b border-zinc-800 px-3 sm:px-4 py-3 safe-area-top flex justify-center items-center shadow-lg relative min-h-[56px] flex-shrink-0 w-full max-w-full">
+      <h1 className="text-xs [@media(min-width:360px)]:text-sm sm:text-lg md:text-xl font-outfit font-semibold tracking-wide flex items-center gap-1.5 sm:gap-2 max-w-[calc(100%-56px)] min-w-0">
+        <span className="text-rose-400 flex-shrink-0">❤️</span>
         <span className="text-emerald-400 truncate">pooshi</span>
-        <span className="text-rose-400">❤️</span>
+        <span className="text-rose-400 flex-shrink-0">❤️</span>
         <span className="text-emerald-400 truncate">sanju</span>
-        <span className="text-rose-400">❤️</span>
+        <span className="text-rose-400 flex-shrink-0">❤️</span>
         <span className="text-emerald-400 truncate">lishi</span>
       </h1>
 

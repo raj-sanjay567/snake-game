@@ -11,10 +11,10 @@ export default function Home() {
   const [currentView, setCurrentView] = useState<View>('game');
 
   return (
-    <main className="h-screen w-full bg-zinc-900 flex flex-col overflow-hidden">
+    <main className="h-dvh w-full max-w-full bg-zinc-900 flex flex-col overflow-hidden">
       <Navigation currentView={currentView} onViewChange={setCurrentView} />
 
-      <div className="flex-1 overflow-hidden relative">
+      <div className="flex-1 overflow-hidden relative min-h-0">
         {/* Keep SnakeGame mounted but hidden when in chat view */}
         <div
           className={`absolute inset-0 ${currentView === 'game' ? 'block' : 'hidden'}`}

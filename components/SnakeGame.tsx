@@ -89,20 +89,38 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
       const viewportHeight = window.innerHeight;
       const isMobile = viewportWidth < 768;
 
-      // Reserve space for UI elements
-      // Mobile: header (~60px), score (~110px), controls (~110px), mobile d-pad (~180px), spacing (~60px) = ~520px
-      // Desktop: header (~60px), score (~100px), controls (~100px), spacing (~80px) = ~340px
-      const reservedHeight = isMobile ? 520 : 340;
+      // Calculate reserved height dynamically
+      // Mobile: header (56px + safe area), score (~100px), controls (~90px), d-pad (~200px), spacing (~80px)
+      // Desktop: header (56px), score (~100px), controls (~100px), spacing (~80px)
+      const reservedHeight = isMobile ? 526 : 336;
       const availableHeight = viewportHeight - reservedHeight;
 
-      // Account for padding and max content width
-      const availableWidth = Math.min(viewportWidth - 24, 1024); // 24px padding, max 1024px
+      // Calculate available width with proper margins
+      const horizontalPadding = isMobile ? 24 : 32;
+      const availableWidth = Math.min(viewportWidth - horizontalPadding, 1024);
 
-      // Use the smaller dimension to maintain square aspect ratio
+      // Use the smaller dimension to maintain 1:1 square aspect ratio
       const maxSize = Math.min(availableWidth, availableHeight);
 
-      // Clamp between 280px and 800px for optimal gameplay
-      const optimalSize = Math.max(280, Math.min(maxSize, 800));
+      // Clamp based on viewport width for responsive sizing
+      let minSize = 240;
+      let maxAllowed = 800;
+
+      if (viewportWidth <= 320) {
+        minSize = 240;
+        maxAllowed = 280;
+      } else if (viewportWidth <= 360) {
+        minSize = 260;
+        maxAllowed = 320;
+      } else if (viewportWidth <= 390) {
+        minSize = 280;
+        maxAllowed = 350;
+      } else if (viewportWidth <= 430) {
+        minSize = 300;
+        maxAllowed = 390;
+      }
+
+      const optimalSize = Math.max(minSize, Math.min(maxSize, maxAllowed));
 
       setBoardSize(optimalSize);
     };
@@ -519,8 +537,8 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
   };
 
   return (
-    <div ref={containerRef} className="flex flex-col h-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 overflow-hidden">
-      <div className="flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-3 sm:py-4 overflow-y-auto">
+    <div ref={containerRef} className="flex flex-col h-full w-full max-w-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 overflow-hidden">
+      <div className="flex-1 flex flex-col items-center justify-center px-3 sm:px-4 py-3 sm:py-4 overflow-y-auto min-h-0">
         {/* Score Display */}
         <div className="mb-3 sm:mb-4 w-full" style={{ maxWidth: `${Math.max(boardSize, 320)}px` }}>
           <div className="bg-zinc-900/60 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-zinc-800 shadow-xl">
@@ -617,42 +635,42 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
 
         {/* Mobile Directional Controls */}
         <div className="mt-4 sm:mt-6 md:hidden mb-4">
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-48 sm:w-56 mx-auto">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-44 sm:w-52 mx-auto">
             <div></div>
             <button
               onClick={() => changeDirection('UP')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronUp className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
+              <ChevronUp className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
             </button>
             <div></div>
 
             <button
               onClick={() => changeDirection('LEFT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronLeft className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
+              <ChevronLeft className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
             </button>
             <div className="flex items-center justify-center">
-              <div className="w-3 h-3 sm:w-4 sm:h-4 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-900/50"></div>
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full shadow-lg shadow-emerald-900/50"></div>
             </div>
             <button
               onClick={() => changeDirection('RIGHT')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronRight className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
+              <ChevronRight className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
             </button>
 
             <div></div>
             <button
               onClick={() => changeDirection('DOWN')}
-              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-center transition-all shadow-lg touch-manipulation"
+              className="bg-zinc-900/80 backdrop-blur-sm hover:bg-zinc-800 active:bg-emerald-600 border-2 border-zinc-700 rounded-xl p-3 sm:p-4 flex items-center justify-center transition-all shadow-lg touch-manipulation"
               disabled={gameState === 'READY' || gameState === 'GAME_OVER'}
             >
-              <ChevronDown className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300" />
+              <ChevronDown className="w-7 h-7 sm:w-9 sm:h-9 text-zinc-300" />
             </button>
             <div></div>
           </div>
@@ -660,12 +678,12 @@ export default function SnakeGame({ isActive }: SnakeGameProps) {
 
         {/* Instructions */}
         <div className="mt-2 sm:mt-4 text-center text-zinc-500 text-xs sm:text-sm max-w-md pb-6 sm:pb-8 safe-area-bottom">
-          <p className="hidden md:block">
+          <p className="hidden md:block px-4">
             Use <span className="text-emerald-400 font-semibold">Arrow Keys</span> or{' '}
             <span className="text-emerald-400 font-semibold">WASD</span> to move •{' '}
             <span className="text-emerald-400 font-semibold">Space</span> to pause
           </p>
-          <p className="md:hidden px-4">Use on-screen controls or swipe to move</p>
+          <p className="md:hidden px-4">Use directional buttons or swipe to move</p>
         </div>
       </div>
     </div>
